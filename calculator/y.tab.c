@@ -586,8 +586,8 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int8 yyrline[] =
 {
-       0,    26,    26,    28,    30,    31,    34,    35,    38,    39,
-      40,    43,    44,    45,    48,    49,    50,    51
+       0,    33,    33,    35,    37,    38,    41,    42,    45,    46,
+      47,    50,    51,    52,    55,    56,    57,    58
 };
 #endif
 
@@ -631,7 +631,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 static const yytype_int8 yypact[] =
 {
       -6,     2,    -3,    -6,    -6,    11,    11,    -6,    -6,    -1,
-      15,     1,     1,    13,    11,    11,     6,    11,    11,    11,
+      15,     1,    -6,    13,    11,    11,     6,    11,    11,    11,
       -6,    15,    15,     1,     1,     1
 };
 
@@ -1158,79 +1158,79 @@ yyreduce:
   switch (yyn)
     {
   case 5: /* statement: statement expr NEWLINE  */
-#line 31 "calc.y"
+#line 38 "calc.y"
                                { printf("Result: %d\n", (yyvsp[-1].ival)); }
 #line 1164 "y.tab.c"
     break;
 
   case 6: /* final_statement: expr NEWLINE  */
-#line 34 "calc.y"
+#line 41 "calc.y"
                      { printf("Result: %d\n", (yyvsp[-1].ival)); }
 #line 1170 "y.tab.c"
     break;
 
   case 7: /* final_statement: expr  */
-#line 35 "calc.y"
+#line 42 "calc.y"
              { printf("Result: %d\n", (yyvsp[0].ival)); }
 #line 1176 "y.tab.c"
     break;
 
   case 8: /* expr: expr PLUS term  */
-#line 38 "calc.y"
+#line 45 "calc.y"
                        { (yyval.ival) = (yyvsp[-2].ival) + (yyvsp[0].ival); }
 #line 1182 "y.tab.c"
     break;
 
   case 9: /* expr: expr MINUS term  */
-#line 39 "calc.y"
+#line 46 "calc.y"
                         { (yyval.ival) = (yyvsp[-2].ival) - (yyvsp[0].ival); }
 #line 1188 "y.tab.c"
     break;
 
   case 10: /* expr: term  */
-#line 40 "calc.y"
+#line 47 "calc.y"
              { (yyval.ival) = (yyvsp[0].ival); }
 #line 1194 "y.tab.c"
     break;
 
   case 11: /* term: term TIMES factor  */
-#line 43 "calc.y"
+#line 50 "calc.y"
                           { (yyval.ival) = (yyvsp[-2].ival) * (yyvsp[0].ival); }
 #line 1200 "y.tab.c"
     break;
 
   case 12: /* term: term DIVIDE factor  */
-#line 44 "calc.y"
+#line 51 "calc.y"
                            { (yyval.ival) = (yyvsp[-2].ival) / (yyvsp[0].ival); }
 #line 1206 "y.tab.c"
     break;
 
   case 13: /* term: factor  */
-#line 45 "calc.y"
+#line 52 "calc.y"
                { (yyval.ival) = (yyvsp[0].ival); }
 #line 1212 "y.tab.c"
     break;
 
   case 14: /* factor: NUM  */
-#line 48 "calc.y"
+#line 55 "calc.y"
             { (yyval.ival) = (yyvsp[0].ival); }
 #line 1218 "y.tab.c"
     break;
 
   case 15: /* factor: LPAREN expr RPAREN  */
-#line 49 "calc.y"
+#line 56 "calc.y"
                            { (yyval.ival) = (yyvsp[-1].ival); }
 #line 1224 "y.tab.c"
     break;
 
   case 16: /* factor: MINUS factor  */
-#line 50 "calc.y"
+#line 57 "calc.y"
                                   { (yyval.ival) = -(yyvsp[0].ival); }
 #line 1230 "y.tab.c"
     break;
 
   case 17: /* factor: factor EXPONENT factor  */
-#line 51 "calc.y"
+#line 58 "calc.y"
                                {(yyval.ival) = (int)pow((double)(yyvsp[-2].ival), (double)(yyvsp[0].ival)); }
 #line 1236 "y.tab.c"
     break;
@@ -1429,7 +1429,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 54 "calc.y"
+#line 61 "calc.y"
 
 
 void yyerror(const char *msg) {
