@@ -9,7 +9,7 @@ FRACTION    [0-9]
 
 %%
 
-#.+\n     { /* MOD: Silently ignore comments */ }
+#[^\n]+     { /* MOD: Silently ignore comments */ }
 [ \t]+    { /* skip whitespace */ }
 {INTEGER}+"."{FRACTION}*   { // MOD: Accept floats with INTEGER and may or may not have FRACTION
                             yylval.fval = atof(yytext);

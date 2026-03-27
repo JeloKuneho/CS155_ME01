@@ -15,7 +15,7 @@
 // Token Declaration
 %token <fval> FNUM
 %token <ival> NUM
-%token PLUS MINUS TIMES DIVIDE LPAREN RPAREN NEWLINE END
+%token PLUS MINUS TIMES DIVIDE LPAREN RPAREN NEWLINE
 
 // Operator Precedence & Associativity
 %left PLUS MINUS
@@ -27,11 +27,15 @@
 
 %%
 
-program: // MOD: handled newlines to correctly process multiple lined input
-    program NEWLINE
-    | program expr NEWLINE { printf("Result: %d\n", $2); }
-    | program expr { printf("Result: %d\n", $2); }
-    | /* NULL */
+program:
+    statement final_expr
+    ;
+statement:
+    | statement NEWLINE
+    | statement expr NEWLINE { printf("Result: %d\n", $2); }
+    ;
+final_expr:
+    | expr { printf("Result: %d\n", $1); }
     ;
 expr:
     expr PLUS term { $$ = $1 + $3; }

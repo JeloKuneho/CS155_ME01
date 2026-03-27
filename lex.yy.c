@@ -360,11 +360,11 @@ struct yy_trans_info
 	flex_int32_t yy_verify;
 	flex_int32_t yy_nxt;
 	};
-static const flex_int16_t yy_accept[31] =
+static const flex_int16_t yy_accept[30] =
     {   0,
         0,    0,   15,   13,    2,   12,   13,   10,   11,    8,
-        6,    7,   13,    9,    5,    5,    2,    0,    4,    3,
-        0,    0,    5,    5,    1,    3,    0,    0,    5,    0
+        6,    7,   13,    9,    5,    5,    2,    1,    4,    3,
+        0,    0,    5,    5,    3,    0,    0,    5,    0
     } ;
 
 static const YY_CHAR yy_ec[256] =
@@ -405,38 +405,38 @@ static const YY_CHAR yy_meta[14] =
         1,    3,    3
     } ;
 
-static const flex_int16_t yy_base[34] =
+static const flex_int16_t yy_base[33] =
     {   0,
-        0,    0,   31,   32,   28,   32,    0,   32,   32,   32,
-       32,   32,    0,   32,    4,    8,   27,   24,    0,    0,
-        0,   12,   10,    0,   32,    0,    0,    0,    0,   32,
-       25,   16,   12
+        0,    0,   30,   31,   27,   31,    0,   31,   31,   31,
+       31,   31,    0,   31,    4,    8,   25,    0,    0,    0,
+        0,   12,   10,    0,    0,    0,    0,    0,   31,   25,
+       16,   12
     } ;
 
-static const flex_int16_t yy_def[34] =
+static const flex_int16_t yy_def[33] =
     {   0,
-       30,    1,   30,   30,   30,   30,   31,   30,   30,   30,
-       30,   30,   32,   30,   30,   30,   30,   31,   32,   33,
-       15,   30,   16,   16,   30,   33,   22,   22,   23,    0,
-       30,   30,   30
+       29,    1,   29,   29,   29,   29,   30,   29,   29,   29,
+       29,   29,   31,   29,   29,   29,   29,   30,   31,   32,
+       15,   29,   16,   16,   32,   22,   22,   23,    0,   29,
+       29,   29
     } ;
 
-static const flex_int16_t yy_nxt[46] =
+static const flex_int16_t yy_nxt[45] =
     {   0,
         4,    5,    6,    7,    8,    9,   10,   11,   12,   13,
-       14,   15,   16,   20,   26,   21,   22,   20,   19,   23,
-       24,   20,   29,   27,   28,   18,   25,   18,   17,   17,
-       30,    3,   30,   30,   30,   30,   30,   30,   30,   30,
-       30,   30,   30,   30,   30
+       14,   15,   16,   20,   25,   21,   22,   20,   19,   23,
+       24,   20,   28,   26,   27,   18,   17,   18,   17,   29,
+        3,   29,   29,   29,   29,   29,   29,   29,   29,   29,
+       29,   29,   29,   29
     } ;
 
-static const flex_int16_t yy_chk[46] =
+static const flex_int16_t yy_chk[45] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
-        1,    1,    1,   15,   33,   15,   15,   16,   32,   16,
-       16,   22,   23,   22,   22,   31,   18,   31,   17,    5,
-        3,   30,   30,   30,   30,   30,   30,   30,   30,   30,
-       30,   30,   30,   30,   30
+        1,    1,    1,   15,   32,   15,   15,   16,   31,   16,
+       16,   22,   23,   22,   22,   30,   17,   30,    5,    3,
+       29,   29,   29,   29,   29,   29,   29,   29,   29,   29,
+       29,   29,   29,   29
     } ;
 
 static yy_state_type yy_last_accepting_state;
@@ -705,13 +705,13 @@ yy_match:
 			while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 				{
 				yy_current_state = (int) yy_def[yy_current_state];
-				if ( yy_current_state >= 31 )
+				if ( yy_current_state >= 30 )
 					yy_c = yy_meta[yy_c];
 				}
 			yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
 			++yy_cp;
 			}
-		while ( yy_base[yy_current_state] != 32 );
+		while ( yy_base[yy_current_state] != 31 );
 
 yy_find_action:
 		yy_act = yy_accept[yy_current_state];
@@ -736,7 +736,6 @@ do_action:	/* This label is used only to access EOF actions. */
 			goto yy_find_action;
 
 case 1:
-/* rule 1 can match eol */
 YY_RULE_SETUP
 #line 12 "calc.l"
 { /* MOD: Silently ignore comments */ }
@@ -813,14 +812,14 @@ YY_RULE_SETUP
 	YY_BREAK
 case YY_STATE_EOF(INITIAL):
 #line 34 "calc.l"
-{ return 0; }
+{ return 0;  /* MOD: Handle EOF */ }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
 #line 36 "calc.l"
 ECHO;
 	YY_BREAK
-#line 824 "lex.yy.c"
+#line 823 "lex.yy.c"
 
 	case YY_END_OF_BUFFER:
 		{
@@ -1115,7 +1114,7 @@ static int yy_get_next_buffer (void)
 		while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 			{
 			yy_current_state = (int) yy_def[yy_current_state];
-			if ( yy_current_state >= 31 )
+			if ( yy_current_state >= 30 )
 				yy_c = yy_meta[yy_c];
 			}
 		yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
@@ -1143,11 +1142,11 @@ static int yy_get_next_buffer (void)
 	while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 		{
 		yy_current_state = (int) yy_def[yy_current_state];
-		if ( yy_current_state >= 31 )
+		if ( yy_current_state >= 30 )
 			yy_c = yy_meta[yy_c];
 		}
 	yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
-	yy_is_jam = (yy_current_state == 30);
+	yy_is_jam = (yy_current_state == 29);
 
 		return yy_is_jam ? 0 : yy_current_state;
 }

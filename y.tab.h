@@ -63,8 +63,7 @@ extern int yydebug;
     LPAREN = 264,                  /* LPAREN  */
     RPAREN = 265,                  /* RPAREN  */
     NEWLINE = 266,                 /* NEWLINE  */
-    END = 267,                     /* END  */
-    UMINUS = 268                   /* UMINUS  */
+    UMINUS = 267                   /* UMINUS  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -82,8 +81,7 @@ extern int yydebug;
 #define LPAREN 264
 #define RPAREN 265
 #define NEWLINE 266
-#define END 267
-#define UMINUS 268
+#define UMINUS 267
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
@@ -94,7 +92,7 @@ union YYSTYPE
     int ival;
     double fval;
 
-#line 98 "y.tab.h"
+#line 96 "y.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
