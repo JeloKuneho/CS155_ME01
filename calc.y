@@ -37,7 +37,7 @@ statement: // MOD: handle multiple lines gracefully
     | statement expr NEWLINE { printf("Result: %d\n", $2); }
     ;
 final_statement: // MOD: accepts last line regardless if it has a newline or not 
-    expr NEWLINE { printf("Result %d\n", $1); }
+    expr NEWLINE { printf("Result: %d\n", $1); }
     | expr { printf("Result: %d\n", $1); }
     ;
 expr:

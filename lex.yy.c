@@ -774,7 +774,7 @@ YY_RULE_SETUP
 case 6:
 YY_RULE_SETUP
 #line 26 "calc.l"
-{ return EXPONENT; }             
+{ return EXPONENT; /* MOD: Handle exponents */ }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
