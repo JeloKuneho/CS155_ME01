@@ -22,7 +22,8 @@ FRACTION    [0-9]
 {INTEGER}   { // MOD: No leading zeroes 
                 yylval.ival = atoi(yytext);
                 return NUM;
-            } 
+            }
+"^"         { return EXPONENT; /* MOD: Handle exponents */ }
 "+"         { return PLUS; }
 "-"         { return MINUS; }
 "*"         { return TIMES; }

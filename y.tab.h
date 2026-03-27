@@ -60,10 +60,11 @@ extern int yydebug;
     MINUS = 261,                   /* MINUS  */
     TIMES = 262,                   /* TIMES  */
     DIVIDE = 263,                  /* DIVIDE  */
-    LPAREN = 264,                  /* LPAREN  */
-    RPAREN = 265,                  /* RPAREN  */
-    NEWLINE = 266,                 /* NEWLINE  */
-    UMINUS = 267                   /* UMINUS  */
+    EXPONENT = 264,                /* EXPONENT  */
+    LPAREN = 265,                  /* LPAREN  */
+    RPAREN = 266,                  /* RPAREN  */
+    NEWLINE = 267,                 /* NEWLINE  */
+    UMINUS = 268                   /* UMINUS  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -78,21 +79,22 @@ extern int yydebug;
 #define MINUS 261
 #define TIMES 262
 #define DIVIDE 263
-#define LPAREN 264
-#define RPAREN 265
-#define NEWLINE 266
-#define UMINUS 267
+#define EXPONENT 264
+#define LPAREN 265
+#define RPAREN 266
+#define NEWLINE 267
+#define UMINUS 268
 
 /* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 10 "calc.y"
+#line 11 "calc.y"
 
     int ival;
     double fval;
 
-#line 96 "y.tab.h"
+#line 98 "y.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

@@ -2,6 +2,7 @@
 %{
     #include <stdio.h>
     #include <stdlib.h>
+    #include <math.h>
     void yyerror(const char *msg);
     int yylex(void);
 %}
@@ -15,11 +16,12 @@
 // Token Declaration
 %token <fval> FNUM
 %token <ival> NUM
-%token PLUS MINUS TIMES DIVIDE LPAREN RPAREN NEWLINE
+%token PLUS MINUS TIMES DIVIDE EXPONENT LPAREN RPAREN NEWLINE
 
 // Operator Precedence & Associativity
 %left PLUS MINUS
 %left TIMES DIVIDE
+%right EXPONENT
 %right UMINUS
 
 // Declares what these Non Terminals Return
@@ -53,6 +55,7 @@ factor:
     | FNUM { $$ = (int)$1; }
     | LPAREN expr RPAREN { $$ = $2; }
     | MINUS factor %prec UMINUS { $$ = -$2; }
+    | factor EXPONENT factor {$$ = (int)pow((double)$1, (double)$3); } // MOD: handle exponents
     ;
 
 %%
