@@ -28,13 +28,14 @@
 %%
 
 program:
-    statement final_expr
+    statement final_statement // MOD: forces to separate out the final statement
     ;
-statement:
+statement: // MOD: handle multiple lines gracefully
     | statement NEWLINE
     | statement expr NEWLINE { printf("Result: %d\n", $2); }
     ;
-final_expr:
+final_statement: // MOD: accepts last line regardless if it has a newline or not 
+    expr NEWLINE { printf("Result %d\n", $1); }
     | expr { printf("Result: %d\n", $1); }
     ;
 expr:
