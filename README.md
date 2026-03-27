@@ -11,4 +11,4 @@ Compile and Test each code by modifying `compile_and_test.sh` then running it vi
 ```
 
 Calculator finalized after Part 3 is in `./calculator`
-while Parse Tree Visualization implemented in `./print_parse"`
+while Parse Tree Visualization *incompletely* done in `./print_parse"`
