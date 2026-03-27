@@ -30,32 +30,32 @@
 %%
 
 program:
-    statement final_statement // MOD: forces to separate out the final statement
+        statement final_statement // MOD: forces to separate out the final statement
     ;
 statement: // MOD: handle multiple lines gracefully
-    | statement NEWLINE
-    | statement expr NEWLINE { printf("Result: %d\n", $2); }
+        /* EMPTY */
+    |   statement NEWLINE
+    |   statement expr NEWLINE { printf("Result: %d\n", $2); }
     ;
 final_statement: // MOD: accepts last line regardless if it has a newline or not 
-    expr NEWLINE { printf("Result: %d\n", $1); }
-    | expr { printf("Result: %d\n", $1); }
+        expr NEWLINE { printf("Result: %d\n", $1); }
+    |   expr { printf("Result: %d\n", $1); }
     ;
 expr:
-    expr PLUS term { $$ = $1 + $3; }
-    | expr MINUS term { $$ = $1 - $3; }
-    | term { $$ = $1; }
+        expr PLUS term { $$ = $1 + $3; }
+    |   expr MINUS term { $$ = $1 - $3; }
+    |   term { $$ = $1; }
     ;
 term:
-    term TIMES factor { $$ = $1 * $3; }
-    | term DIVIDE factor { $$ = $1 / $3; }
-    | factor { $$ = $1; }
+        term TIMES factor { $$ = $1 * $3; }
+    |   term DIVIDE factor { $$ = $1 / $3; }
+    |   factor { $$ = $1; }
     ;
 factor:
-    NUM { $$ = $1; }
-    | FNUM { $$ = (int)$1; }
-    | LPAREN expr RPAREN { $$ = $2; }
-    | MINUS factor %prec UMINUS { $$ = -$2; }
-    | factor EXPONENT factor {$$ = (int)pow((double)$1, (double)$3); } // MOD: handle exponents
+        NUM { $$ = $1; }
+    |   LPAREN expr RPAREN { $$ = $2; }
+    |   MINUS factor %prec UMINUS { $$ = -$2; }
+    |   factor EXPONENT factor {$$ = (int)pow((double)$1, (double)$3); } // MOD: handle exponents
     ;
 
 %%
