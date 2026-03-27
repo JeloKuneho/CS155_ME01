@@ -72,10 +72,25 @@
     #include <stdio.h>
     #include <stdlib.h>
     #include <math.h>
+    #include <string.h>
+
+    typedef struct ParseNode {
+        char label[32];
+        struct ParseNode *children[3];
+        int child_count;
+    } ParseNode;
+
     void yyerror(const char *msg);
+    void indent(int d);
+    ParseNode *make_leaf(const char *label);
+    ParseNode *make_node1(const char *label, ParseNode *c1);
+    ParseNode *make_node2(const char *label, ParseNode *c1, ParseNode *c2);
+    ParseNode *make_node3(const char *label, ParseNode *c1, ParseNode *c2, ParseNode *c3);
+    void print_tree(ParseNode *node, int depth);
+    void free_tree(ParseNode *node);
     int yylex(void);
 
-#line 79 "y.tab.c"
+#line 94 "y.tab.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -109,6 +124,12 @@
 #if YYDEBUG
 extern int yydebug;
 #endif
+/* "%code requires" blocks.  */
+#line 25 "calc.y"
+
+    typedef struct ParseNode ParseNode;
+
+#line 133 "y.tab.c"
 
 /* Token kinds.  */
 #ifndef YYTOKENTYPE
@@ -154,12 +175,13 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 11 "calc.y"
+#line 30 "calc.y"
 
     int ival;
     double fval;
+    ParseNode *node;
 
-#line 163 "y.tab.c"
+#line 185 "y.tab.c"
 
 };
 typedef union YYSTYPE YYSTYPE;
@@ -527,16 +549,16 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  3
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   27
+#define YYLAST   29
 
 /* YYNTOKENS -- Number of terminals.  */
 #define YYNTOKENS  14
 /* YYNNTS -- Number of nonterminals.  */
 #define YYNNTS  7
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  17
+#define YYNRULES  18
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  26
+#define YYNSTATES  27
 
 /* YYMAXUTOK -- Last valid token kind.  */
 #define YYMAXUTOK   268
@@ -586,8 +608,8 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int8 yyrline[] =
 {
-       0,    33,    33,    35,    37,    38,    41,    42,    45,    46,
-      47,    50,    51,    52,    55,    56,    57,    58
+       0,    53,    53,    55,    57,    58,    64,    68,    74,    75,
+      76,    79,    80,    81,    84,    89,    94,    95,    96
 };
 #endif
 
@@ -616,7 +638,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-6)
+#define YYPACT_NINF (-7)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -630,9 +652,9 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-      -6,     2,    -3,    -6,    -6,    11,    11,    -6,    -6,    -1,
-      15,     1,    -6,    13,    11,    11,     6,    11,    11,    11,
-      -6,    15,    15,     1,     1,     1
+      -7,     3,    -2,    -7,    -7,    -7,    12,    12,    -7,    -7,
+      14,    16,     8,    -7,     0,    12,    12,     7,    12,    12,
+      12,    -7,    16,    16,     8,     8,     8
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -640,21 +662,21 @@ static const yytype_int8 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       3,     0,     0,     1,    14,     0,     0,     4,     2,     7,
-      10,    13,    16,     0,     0,     0,     5,     0,     0,     0,
-      15,     8,     9,    11,    12,    17
+       3,     0,     0,     1,    15,    14,     0,     0,     4,     2,
+       7,    10,    13,    17,     0,     0,     0,     5,     0,     0,
+       0,    16,     8,     9,    11,    12,    18
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-      -6,    -6,    -6,    -6,    10,    12,    -5
+      -7,    -7,    -7,    -7,     2,    13,    -6
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
-       0,     1,     2,     8,     9,    10,    11
+       0,     1,     2,     9,    10,    11,    12
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -662,39 +684,39 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-      12,     4,     3,     5,    14,    15,    -6,     6,     0,     7,
-      19,    16,    23,    24,    25,     4,    13,     5,    14,    15,
-       0,     6,    17,    18,    20,     0,    21,    22
+      13,     4,     5,     3,     6,    15,    16,    -6,     7,    14,
+       8,    21,    24,    25,    26,     4,     5,    20,     6,    15,
+      16,     0,     7,    18,    19,     0,    17,     0,    22,    23
 };
 
 static const yytype_int8 yycheck[] =
 {
-       5,     4,     0,     6,     5,     6,     0,    10,    -1,    12,
-       9,    12,    17,    18,    19,     4,     6,     6,     5,     6,
-      -1,    10,     7,     8,    11,    -1,    14,    15
+       6,     3,     4,     0,     6,     5,     6,     0,    10,     7,
+      12,    11,    18,    19,    20,     3,     4,     9,     6,     5,
+       6,    -1,    10,     7,     8,    -1,    12,    -1,    15,    16
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,    15,    16,     0,     4,     6,    10,    12,    17,    18,
-      19,    20,    20,    18,     5,     6,    12,     7,     8,     9,
-      11,    19,    19,    20,    20,    20
+       0,    15,    16,     0,     3,     4,     6,    10,    12,    17,
+      18,    19,    20,    20,    18,     5,     6,    12,     7,     8,
+       9,    11,    19,    19,    20,    20,    20
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
        0,    14,    15,    16,    16,    16,    17,    17,    18,    18,
-      18,    19,    19,    19,    20,    20,    20,    20
+      18,    19,    19,    19,    20,    20,    20,    20,    20
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
        0,     2,     2,     0,     2,     3,     2,     1,     3,     3,
-       1,     3,     3,     1,     1,     3,     2,     3
+       1,     3,     3,     1,     1,     1,     3,     2,     3
 };
 
 
@@ -1158,85 +1180,108 @@ yyreduce:
   switch (yyn)
     {
   case 5: /* statement: statement expr NEWLINE  */
-#line 38 "calc.y"
-                               { printf("Result: %d\n", (yyvsp[-1].ival)); }
-#line 1164 "y.tab.c"
+#line 58 "calc.y"
+                               {
+            print_tree((yyvsp[-1].node), 0);
+            free_tree((yyvsp[-1].node));
+        }
+#line 1189 "y.tab.c"
     break;
 
   case 6: /* final_statement: expr NEWLINE  */
-#line 41 "calc.y"
-                     { printf("Result: %d\n", (yyvsp[-1].ival)); }
-#line 1170 "y.tab.c"
+#line 64 "calc.y"
+                     {
+            print_tree((yyvsp[-1].node), 0);
+            free_tree((yyvsp[-1].node));
+        }
+#line 1198 "y.tab.c"
     break;
 
   case 7: /* final_statement: expr  */
-#line 42 "calc.y"
-             { printf("Result: %d\n", (yyvsp[0].ival)); }
-#line 1176 "y.tab.c"
+#line 68 "calc.y"
+             {
+            print_tree((yyvsp[0].node), 0);
+            free_tree((yyvsp[0].node));
+        }
+#line 1207 "y.tab.c"
     break;
 
   case 8: /* expr: expr PLUS term  */
-#line 45 "calc.y"
-                       { (yyval.ival) = (yyvsp[-2].ival) + (yyvsp[0].ival); }
-#line 1182 "y.tab.c"
+#line 74 "calc.y"
+                       { (yyval.node) = make_node3("expr", (yyvsp[-2].node), make_leaf("+"), (yyvsp[0].node)); }
+#line 1213 "y.tab.c"
     break;
 
   case 9: /* expr: expr MINUS term  */
-#line 46 "calc.y"
-                        { (yyval.ival) = (yyvsp[-2].ival) - (yyvsp[0].ival); }
-#line 1188 "y.tab.c"
+#line 75 "calc.y"
+                        { (yyval.node) = make_node3("expr", (yyvsp[-2].node), make_leaf("-"), (yyvsp[0].node)); }
+#line 1219 "y.tab.c"
     break;
 
   case 10: /* expr: term  */
-#line 47 "calc.y"
-             { (yyval.ival) = (yyvsp[0].ival); }
-#line 1194 "y.tab.c"
+#line 76 "calc.y"
+             { (yyval.node) = make_node1("expr", (yyvsp[0].node)); }
+#line 1225 "y.tab.c"
     break;
 
   case 11: /* term: term TIMES factor  */
-#line 50 "calc.y"
-                          { (yyval.ival) = (yyvsp[-2].ival) * (yyvsp[0].ival); }
-#line 1200 "y.tab.c"
+#line 79 "calc.y"
+                          { (yyval.node) = make_node3("term", (yyvsp[-2].node), make_leaf("*"), (yyvsp[0].node)); }
+#line 1231 "y.tab.c"
     break;
 
   case 12: /* term: term DIVIDE factor  */
-#line 51 "calc.y"
-                           { (yyval.ival) = (yyvsp[-2].ival) / (yyvsp[0].ival); }
-#line 1206 "y.tab.c"
+#line 80 "calc.y"
+                           { (yyval.node) = make_node3("term", (yyvsp[-2].node), make_leaf("/"), (yyvsp[0].node)); }
+#line 1237 "y.tab.c"
     break;
 
   case 13: /* term: factor  */
-#line 52 "calc.y"
-               { (yyval.ival) = (yyvsp[0].ival); }
-#line 1212 "y.tab.c"
+#line 81 "calc.y"
+               { (yyval.node) = make_node1("term", (yyvsp[0].node)); }
+#line 1243 "y.tab.c"
     break;
 
   case 14: /* factor: NUM  */
-#line 55 "calc.y"
-            { (yyval.ival) = (yyvsp[0].ival); }
-#line 1218 "y.tab.c"
+#line 84 "calc.y"
+            {
+            char value[32];
+            snprintf(value, sizeof(value), "%d", (yyvsp[0].ival));
+            (yyval.node) = make_node1("factor", make_leaf(value));
+        }
+#line 1253 "y.tab.c"
     break;
 
-  case 15: /* factor: LPAREN expr RPAREN  */
-#line 56 "calc.y"
-                           { (yyval.ival) = (yyvsp[-1].ival); }
-#line 1224 "y.tab.c"
+  case 15: /* factor: FNUM  */
+#line 89 "calc.y"
+             {
+            char value[32];
+            snprintf(value, sizeof(value), "%d", (int)(yyvsp[0].fval));
+            (yyval.node) = make_node1("factor", make_leaf(value));
+        }
+#line 1263 "y.tab.c"
     break;
 
-  case 16: /* factor: MINUS factor  */
-#line 57 "calc.y"
-                                  { (yyval.ival) = -(yyvsp[0].ival); }
-#line 1230 "y.tab.c"
+  case 16: /* factor: LPAREN expr RPAREN  */
+#line 94 "calc.y"
+                           { (yyval.node) = make_node1("factor", (yyvsp[-1].node)); }
+#line 1269 "y.tab.c"
     break;
 
-  case 17: /* factor: factor EXPONENT factor  */
-#line 58 "calc.y"
-                               {(yyval.ival) = (int)pow((double)(yyvsp[-2].ival), (double)(yyvsp[0].ival)); }
-#line 1236 "y.tab.c"
+  case 17: /* factor: MINUS factor  */
+#line 95 "calc.y"
+                                  { (yyval.node) = make_node2("factor", make_leaf("-"), (yyvsp[0].node)); }
+#line 1275 "y.tab.c"
+    break;
+
+  case 18: /* factor: factor EXPONENT factor  */
+#line 96 "calc.y"
+                               { (yyval.node) = make_node3("factor", (yyvsp[-2].node), make_leaf("^"), (yyvsp[0].node)); }
+#line 1281 "y.tab.c"
     break;
 
 
-#line 1240 "y.tab.c"
+#line 1285 "y.tab.c"
 
       default: break;
     }
@@ -1429,12 +1474,78 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 61 "calc.y"
+#line 99 "calc.y"
 
 
 void yyerror(const char *msg) {
     fprintf(stderr, "Parse error: %s\n", msg);
 }
+
+ParseNode *make_leaf(const char *label) {
+    ParseNode *node = (ParseNode *)malloc(sizeof(ParseNode));
+    strncpy(node->label, label, sizeof(node->label) - 1);
+    node->label[sizeof(node->label) - 1] = '\0';
+    node->child_count = 0;
+    return node;
+}
+
+ParseNode *make_node1(const char *label, ParseNode *c1) {
+    ParseNode *node = make_leaf(label);
+    node->children[0] = c1;
+    node->child_count = 1;
+    return node;
+}
+
+ParseNode *make_node2(const char *label, ParseNode *c1, ParseNode *c2) {
+    ParseNode *node = make_leaf(label);
+    node->children[0] = c1;
+    node->children[1] = c2;
+    node->child_count = 2;
+    return node;
+}
+
+ParseNode *make_node3(const char *label, ParseNode *c1, ParseNode *c2, ParseNode *c3) {
+    ParseNode *node = make_leaf(label);
+    node->children[0] = c1;
+    node->children[1] = c2;
+    node->children[2] = c3;
+    node->child_count = 3;
+    return node;
+}
+
+void indent(int d) {
+    int i;
+    for (i = 0; i < d * 2; i++) {
+        printf(" ");
+    }
+}
+
+void print_tree(ParseNode *node, int depth) {
+    int i;
+    if (node == NULL) {
+        return;
+    }
+
+    indent(depth);
+    printf("%s\n", node->label);
+
+    for (i = 0; i < node->child_count; i++) {
+        print_tree(node->children[i], depth + 1);
+    }
+}
+
+void free_tree(ParseNode *node) {
+    int i;
+    if (node == NULL) {
+        return;
+    }
+
+    for (i = 0; i < node->child_count; i++) {
+        free_tree(node->children[i]);
+    }
+    free(node);
+}
+
 int main(void) {
     return yyparse();
 }

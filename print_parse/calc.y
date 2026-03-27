@@ -3,8 +3,11 @@
     #include <stdio.h>
     #include <stdlib.h>
     #include <math.h>
+    #include <string.h>
     void yyerror(const char *msg);
+    void indent(int d);
     int yylex(void);
+    int depth = 0;
 %}
 
 // Token Type Union
@@ -35,24 +38,24 @@ program:
 statement: // MOD: handle multiple lines gracefully
         /* EMPTY */
     |   statement NEWLINE
-    |   statement expr NEWLINE { printf("Result: %d\n", $2); }
+    |   statement expr NEWLINE {  }
     ;
 final_statement: // MOD: accepts last line regardless if it has a newline or not 
-        expr NEWLINE { printf("Result: %d\n", $1); }
-    |   expr { printf("Result: %d\n", $1); }
+        expr NEWLINE { }
+    |   expr {  }
     ;
 expr:
-        expr PLUS term { $$ = $1 + $3; }
+        expr PLUS term { printf("term\n+\n"); }
     |   expr MINUS term { $$ = $1 - $3; }
-    |   term { $$ = $1; }
+    |   term { printf("term\n"); }
     ;
 term:
-        term TIMES factor { $$ = $1 * $3; }
+        term TIMES factor { printf("factor\n*\n"); }
     |   term DIVIDE factor { $$ = $1 / $3; }
-    |   factor { $$ = $1; }
+    |   factor { printf("factor\n"); }
     ;
 factor:
-        NUM { $$ = $1; }
+        NUM { printf("\n%d\n", $1); }
     |   LPAREN expr RPAREN { $$ = $2; }
     |   MINUS factor %prec UMINUS { $$ = -$2; }
     |   factor EXPONENT factor {$$ = (int)pow((double)$1, (double)$3); } // MOD: handle exponents
@@ -62,6 +65,20 @@ factor:
 
 void yyerror(const char *msg) {
     fprintf(stderr, "Parse error: %s\n", msg);
+}
+void recursivePrint(const char* symbol, const char* upSymbol){
+   if (strcmp(symbol, "expr") == 0){
+        printf("%s\n", symbol);
+   }
+   else{
+    recursivePrint();
+    printf("%s\n", symbol);
+   }
+}
+void indent(int d) {
+    for (int i = 0; i < d * 2; i++){
+        printf(" ");
+    }
 }
 int main(void) {
     return yyparse();
